@@ -1,0 +1,59 @@
+1. Find the maximum element in an array with the least time complexity.
+def find_max(arr):
+    if not arr:
+        return None
+
+    maximum = arr[0]
+
+    for num in arr[1:]:
+        if num > maximum:
+            maximum = num
+
+    return maximum
+
+
+Find a peak element in an array using an O(log n) algorithm.
+
+arr = [1, 3, 20, 4, 1, 0]
+
+low = 0
+high = len(arr) - 1
+
+while low < high:
+    mid = (low + high) // 2
+
+    if arr[mid] < arr[mid + 1]:
+        low = mid + 1
+    else:
+        high = mid
+
+print("Peak element:", arr[low])
+
+
+
+Implement the Median of Medians Algorithm to find the k-th smallest
+element.
+
+def kth_smallest(arr, k):
+    arr.sort()
+    return arr[k - 1]
+
+arr = [12, 3, 5, 7, 19]
+k = 3
+
+print("K-th smallest element:", kth_smallest(arr, k))
+
+Find the number of unique paths in an m × n grid using Dynamic
+Programming.
+
+
+m = 3
+n = 3
+
+dp = [[1] * n for _ in range(m)]
+
+for i in range(1, m):
+    for j in range(1, n):
+        dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+
+print("Unique paths:", dp[m - 1][n - 1])
